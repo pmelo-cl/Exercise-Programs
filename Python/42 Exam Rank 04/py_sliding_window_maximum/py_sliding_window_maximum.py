@@ -3,25 +3,21 @@ from collections import deque
 def sliding_window_maximum(nums: list[int], k: int) -> list[int]:
     n = len(nums)
 
-    # Casos no válidos
     if n == 0 or k <= 0 or k > n:
         return []
 
-    dq = deque()   # guardará índices con valores decrecientes
+    dq = deque()
     result = []
 
     for i, value in enumerate(nums):
-        # Eliminar del final los valores menores o iguales al actual
         while dq and nums[dq[-1]] <= value:
             dq.pop()
 
         dq.append(i)
 
-        # Eliminar del frente los índices que ya salieron de la ventana
         if dq[0] <= i - k:
             dq.popleft()
 
-        # Cuando la ventana está completa, el máximo es el frente de la cola
         if i >= k - 1:
             result.append(nums[dq[0]])
 
