@@ -1,28 +1,3 @@
-from collections import deque
-
-def sliding_window_maximum(nums: list[int], k: int) -> list[int]:
-    n = len(nums)
-
-    if n == 0 or k <= 0 or k > n:
-        return []
-
-    dq = deque()
-    result = []
-
-    for i, value in enumerate(nums):
-        while dq and nums[dq[-1]] <= value:
-            dq.pop()
-
-        dq.append(i)
-
-        if dq[0] <= i - k:
-            dq.popleft()
-
-        if i >= k - 1:
-            result.append(nums[dq[0]])
-
-    return result
-
 def sliding_window_maximum_naive(nums, k):
     if not nums or k <= 0 or k > len(nums):
         return []
